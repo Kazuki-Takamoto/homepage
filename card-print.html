@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>名刺（印刷用）- 髙本会計事務所</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #e8e8e8;
+      font-family: 'Noto Sans JP', sans-serif;
+      padding: 20px;
+    }
+
+    .print-note {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #555;
+    }
+    .print-note button {
+      margin-left: 12px;
+      padding: 6px 16px;
+      background: #1c3557;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      border-radius: 2px;
+    }
+
+    /* A4ページ */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto;
+      padding: 15mm;
+      display: grid;
+      grid-template-columns: repeat(2, 91mm);
+      grid-template-rows: repeat(5, 55mm);
+      gap: 5mm;
+      justify-content: center;
+    }
+
+    /* 名刺サイズ: 91mm x 55mm */
+    .card {
+      width: 91mm;
+      height: 55mm;
+      background: #1c3557;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6mm 7mm;
+    }
+
+    /* 装飾ライン */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1.2mm;
+      background: #b8975a;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-office-en {
+      font-family: 'Outfit', sans-serif;
+      font-size: 5.5pt;
+      letter-spacing: 0.2em;
+      color: #b8975a;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+    }
+
+    .card-office-ja {
+      font-size: 7pt;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.05em;
+    }
+
+    .card-center {
+      text-align: center;
+    }
+
+    .card-name-ja {
+      font-size: 16pt;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: white;
+      margin-bottom: 1mm;
+    }
+
+    .card-name-en {
+      font-family: 'Outfit', sans-serif;
+      font-size: 6pt;
+      letter-spacing: 0.2em;
+      color: #b8975a;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 7pt;
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.05em;
+      margin-top: 1.5mm;
+    }
+
+    .card-bottom {
+      display: flex;
+      flex-direction: row;
+      gap: 2mm;
+      align-items: flex-end;
+    }
+
+    .card-contact-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    .card-qr {
+      width: 12mm;
+      height: 12mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-qr canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .card-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+      font-size: 6pt;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .card-contact-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 5pt;
+      color: #b8975a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      min-width: 12mm;
+    }
+
+    /* 裏面 */
+    .card-back {
+      background: white;
+      border: 0.3mm solid #e2e8f0;
+    }
+
+    .card-back::before {
+      background: #b8975a;
+    }
+
+    .card-back .card-office-en {
+      color: #1c3557;
+    }
+
+    .card-back-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      gap: 2mm;
+    }
+
+    .card-back-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13pt;
+      font-weight: 600;
+      color: #1c3557;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .card-back-sub {
+      font-size: 7pt;
+      color: #888;
+      letter-spacing: 0.1em;
+    }
+
+    .card-back-reg {
+      margin-top: 2mm;
+      text-align: center;
+    }
+
+    .card-back-reg p {
+      font-size: 5.5pt;
+      color: #999;
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+
+    .gold-line {
+      width: 15mm;
+      height: 0.4mm;
+      background: #b8975a;
+      margin: 2mm auto;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .print-note { display: none; }
+      .a4-page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-note">
+  A4に名刺10枚分（表面5枚 + 裏面5枚）が印刷されます
+  <button onclick="window.print()">印刷する</button>
+</div>
+
+<!-- ページ1: 表面 × 5枚 -->
+<div class="a4-page">
+
+  <!-- 表面 × 5枚 -->
+  <div class="card">
+    <div class="card-top">
+      <p class="card-office-en">Takamoto Accounting Office</p>
+      <p class="card-office-ja">髙本会計事務所</p>
+    </div>
+    <div class="card-center">
+      <p class="card-name-ja">髙本　和希</p>
+      <p class="card-name-en">Kazuki Takamoto</p>
+      <p class="card-title">公認会計士 / 税理士</p>
+    </div>
+    <div class="card-bottom">
+      <div class="card-contact-list">
+        <div class="card-contact-item">
+          <span class="card-contact-label">Chatwork</span>
+          <span>KazukiTakamoto</span>
+        </div>
+        <div class="card-contact-item">
+          <span class="card-contact-label">Mail</span>
+          <span>kazuki.takamoto@takamoto-accounting.com</span>
+        </div>
+      </div>
+      <div class="card-qr" data-qr="1"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <p class="card-office-en">Takamoto Accounting Office</p>
+      <p class="card-office-ja">髙本会計事務所</p>
+    </div>
+    <div class="card-center">
+      <p class="card-name-ja">髙本　和希</p>
+      <p class="card-name-en">Kazuki Takamoto</p>
+      <p class="card-title">公認会計士 / 税理士</p>
+    </div>
+    <div class="card-bottom">
+      <div class="card-contact-list">
+        <div class="card-contact-item">
+          <span class="card-contact-label">Chatwork</span>
+          <span>KazukiTakamoto</span>
+        </div>
+        <div class="card-contact-item">
+          <span class="card-contact-label">Mail</span>
+          <span>kazuki.takamoto@takamoto-accounting.com</span>
+        </div>
+      </div>
+      <div class="card-qr" data-qr="2"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <p class="card-office-en">Takamoto Accounting Office</p>
+      <p class="card-office-ja">髙本会計事務所</p>
+    </div>
+    <div class="card-center">
+      <p class="card-name-ja">髙本　和希</p>
+      <p class="card-name-en">Kazuki Takamoto</p>
+      <p class="card-title">公認会計士 / 税理士</p>
+    </div>
+    <div class="card-bottom">
+      <div class="card-contact-list">
+        <div class="card-contact-item">
+          <span class="card-contact-label">Chatwork</span>
+          <span>KazukiTakamoto</span>
+        </div>
+        <div class="card-contact-item">
+          <span class="card-contact-label">Mail</span>
+          <span>kazuki.takamoto@takamoto-accounting.com</span>
+        </div>
+      </div>
+      <div class="card-qr" data-qr="3"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <p class="card-office-en">Takamoto Accounting Office</p>
+      <p class="card-office-ja">髙本会計事務所</p>
+    </div>
+    <div class="card-center">
+      <p class="card-name-ja">髙本　和希</p>
+      <p class="card-name-en">Kazuki Takamoto</p>
+      <p class="card-title">公認会計士 / 税理士</p>
+    </div>
+    <div class="card-bottom">
+      <div class="card-contact-list">
+        <div class="card-contact-item">
+          <span class="card-contact-label">Chatwork</span>
+          <span>KazukiTakamoto</span>
+        </div>
+        <div class="card-contact-item">
+          <span class="card-contact-label">Mail</span>
+          <span>kazuki.takamoto@takamoto-accounting.com</span>
+        </div>
+      </div>
+      <div class="card-qr" data-qr="4"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <p class="card-office-en">Takamoto Accounting Office</p>
+      <p class="card-office-ja">髙本会計事務所</p>
+    </div>
+    <div class="card-center">
+      <p class="card-name-ja">髙本　和希</p>
+      <p class="card-name-en">Kazuki Takamoto</p>
+      <p class="card-title">公認会計士 / 税理士</p>
+    </div>
+    <div class="card-bottom">
+      <div class="card-contact-list">
+        <div class="card-contact-item">
+          <span class="card-contact-label">Chatwork</span>
+          <span>KazukiTakamoto</span>
+        </div>
+        <div class="card-contact-item">
+          <span class="card-contact-label">Mail</span>
+          <span>kazuki.takamoto@takamoto-accounting.com</span>
+        </div>
+      </div>
+      <div class="card-qr" data-qr="5"></div>
+    </div>
+  </div>
+
+  <!-- 裏面 × 5枚 -->
+  <div class="card card-back">
+    <div class="card-back-content">
+      <p class="card-back-logo">Takamoto</p>
+      <div class="gold-line"></div>
+      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
+      <div class="card-back-reg">
+        <p>公認会計士登録番号：42338</p>
+        <p>税理士登録番号：158246</p>
+        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-back">
+    <div class="card-back-content">
+      <p class="card-back-logo">Takamoto</p>
+      <div class="gold-line"></div>
+      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
+      <div class="card-back-reg">
+        <p>公認会計士登録番号：42338</p>
+        <p>税理士登録番号：158246</p>
+        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-back">
+    <div class="card-back-content">
+      <p class="card-back-logo">Takamoto</p>
+      <div class="gold-line"></div>
+      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
+      <div class="card-back-reg">
+        <p>公認会計士登録番号：42338</p>
+        <p>税理士登録番号：158246</p>
+        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-back">
+    <div class="card-back-content">
+      <p class="card-back-logo">Takamoto</p>
+      <div class="gold-line"></div>
+      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
+      <div class="card-back-reg">
+        <p>公認会計士登録番号：42338</p>
+        <p>税理士登録番号：158246</p>
+        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-back">
+    <div class="card-back-content">
+      <p class="card-back-logo">Takamoto</p>
+      <div class="gold-line"></div>
+      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
+      <div class="card-back-reg">
+        <p>公認会計士登録番号：42338</p>
+        <p>税理士登録番号：158246</p>
+        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // QRコード生成
+  const qrElements = document.querySelectorAll('.card-qr');
+  const qrUrl = 'https://takamoto-accounting.com/';
+
+  qrElements.forEach((el) => {
+    new QRCode(el, {
+      text: qrUrl,
+      width: 128,
+      height: 128,
+      colorDark: '#1c3557',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  });
+</script>
+
+</body>
+</html>
