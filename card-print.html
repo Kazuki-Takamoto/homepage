@@ -31,17 +31,15 @@
       border-radius: 2px;
     }
 
-    /* A4ページ */
+    /* 名刺ページ（仕上がりサイズ） */
     .a4-page {
-      width: 210mm;
-      min-height: 297mm;
+      width: 91mm;
+      height: 55mm;
       background: white;
-      margin: 0 auto;
-      padding: 15mm;
-      display: grid;
-      grid-template-columns: repeat(2, 91mm);
-      grid-template-rows: repeat(5, 55mm);
-      gap: 5mm;
+      margin: 20px auto;
+      padding: 0;
+      display: flex;
+      align-items: center;
       justify-content: center;
     }
 
@@ -233,14 +231,14 @@
 <body>
 
 <div class="print-note">
-  A4に名刺10枚分（表面5枚 + 裏面5枚）が印刷されます
+  名刺（W91mm × H55mm）を印刷します
   <button onclick="window.print()">印刷する</button>
 </div>
 
 <!-- ページ1: 表面 × 5枚 -->
 <div class="a4-page">
 
-  <!-- 表面 × 5枚 -->
+  <!-- 表面 -->
   <div class="card">
     <div class="card-top">
       <p class="card-office-en">Takamoto Accounting Office</p>
@@ -266,159 +264,12 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-top">
-      <p class="card-office-en">Takamoto Accounting Office</p>
-      <p class="card-office-ja">髙本会計事務所</p>
-    </div>
-    <div class="card-center">
-      <p class="card-name-ja">髙本　和希</p>
-      <p class="card-name-en">Kazuki Takamoto</p>
-      <p class="card-title">公認会計士 / 税理士</p>
-    </div>
-    <div class="card-bottom">
-      <div class="card-contact-list">
-        <div class="card-contact-item">
-          <span class="card-contact-label">Chatwork</span>
-          <span>KazukiTakamoto</span>
-        </div>
-        <div class="card-contact-item">
-          <span class="card-contact-label">Mail</span>
-          <span>kazuki.takamoto@takamoto-accounting.com</span>
-        </div>
-      </div>
-      <div class="card-qr" data-qr="2"></div>
-    </div>
-  </div>
+</div>
 
-  <div class="card">
-    <div class="card-top">
-      <p class="card-office-en">Takamoto Accounting Office</p>
-      <p class="card-office-ja">髙本会計事務所</p>
-    </div>
-    <div class="card-center">
-      <p class="card-name-ja">髙本　和希</p>
-      <p class="card-name-en">Kazuki Takamoto</p>
-      <p class="card-title">公認会計士 / 税理士</p>
-    </div>
-    <div class="card-bottom">
-      <div class="card-contact-list">
-        <div class="card-contact-item">
-          <span class="card-contact-label">Chatwork</span>
-          <span>KazukiTakamoto</span>
-        </div>
-        <div class="card-contact-item">
-          <span class="card-contact-label">Mail</span>
-          <span>kazuki.takamoto@takamoto-accounting.com</span>
-        </div>
-      </div>
-      <div class="card-qr" data-qr="3"></div>
-    </div>
-  </div>
+<!-- ページ2: 裏面 -->
+<div class="a4-page">
 
-  <div class="card">
-    <div class="card-top">
-      <p class="card-office-en">Takamoto Accounting Office</p>
-      <p class="card-office-ja">髙本会計事務所</p>
-    </div>
-    <div class="card-center">
-      <p class="card-name-ja">髙本　和希</p>
-      <p class="card-name-en">Kazuki Takamoto</p>
-      <p class="card-title">公認会計士 / 税理士</p>
-    </div>
-    <div class="card-bottom">
-      <div class="card-contact-list">
-        <div class="card-contact-item">
-          <span class="card-contact-label">Chatwork</span>
-          <span>KazukiTakamoto</span>
-        </div>
-        <div class="card-contact-item">
-          <span class="card-contact-label">Mail</span>
-          <span>kazuki.takamoto@takamoto-accounting.com</span>
-        </div>
-      </div>
-      <div class="card-qr" data-qr="4"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-top">
-      <p class="card-office-en">Takamoto Accounting Office</p>
-      <p class="card-office-ja">髙本会計事務所</p>
-    </div>
-    <div class="card-center">
-      <p class="card-name-ja">髙本　和希</p>
-      <p class="card-name-en">Kazuki Takamoto</p>
-      <p class="card-title">公認会計士 / 税理士</p>
-    </div>
-    <div class="card-bottom">
-      <div class="card-contact-list">
-        <div class="card-contact-item">
-          <span class="card-contact-label">Chatwork</span>
-          <span>KazukiTakamoto</span>
-        </div>
-        <div class="card-contact-item">
-          <span class="card-contact-label">Mail</span>
-          <span>kazuki.takamoto@takamoto-accounting.com</span>
-        </div>
-      </div>
-      <div class="card-qr" data-qr="5"></div>
-    </div>
-  </div>
-
-  <!-- 裏面 × 5枚 -->
-  <div class="card card-back">
-    <div class="card-back-content">
-      <p class="card-back-logo">Takamoto</p>
-      <div class="gold-line"></div>
-      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
-      <div class="card-back-reg">
-        <p>公認会計士登録番号：42338</p>
-        <p>税理士登録番号：158246</p>
-        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card card-back">
-    <div class="card-back-content">
-      <p class="card-back-logo">Takamoto</p>
-      <div class="gold-line"></div>
-      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
-      <div class="card-back-reg">
-        <p>公認会計士登録番号：42338</p>
-        <p>税理士登録番号：158246</p>
-        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card card-back">
-    <div class="card-back-content">
-      <p class="card-back-logo">Takamoto</p>
-      <div class="gold-line"></div>
-      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
-      <div class="card-back-reg">
-        <p>公認会計士登録番号：42338</p>
-        <p>税理士登録番号：158246</p>
-        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="card card-back">
-    <div class="card-back-content">
-      <p class="card-back-logo">Takamoto</p>
-      <div class="gold-line"></div>
-      <p class="card-back-sub">公認会計士 / 税理士事務所</p>
-      <div class="card-back-reg">
-        <p>公認会計士登録番号：42338</p>
-        <p>税理士登録番号：158246</p>
-        <p style="margin-top:2mm; color:#b8975a;">全国対応（リモートメイン）</p>
-      </div>
-    </div>
-  </div>
-
+  <!-- 裏面 -->
   <div class="card card-back">
     <div class="card-back-content">
       <p class="card-back-logo">Takamoto</p>
