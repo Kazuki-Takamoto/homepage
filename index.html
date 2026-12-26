@@ -8,31 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#1c3557',
-                            dark: '#12243d',
-                            gold: '#b8975a',
-                            lightgold: '#dfd0b8',
-                            surface: '#fbfaf8',
-                            border: '#e2e8f0'
-                        }
-                    },
-                    fontFamily: {
-                        jp: ['"Noto Sans JP"', 'sans-serif'],
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Outfit"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="assets/icons.css" rel="stylesheet">
     <style>
         ::selection { background-color: #b8975a; color: white; }
         ::-webkit-scrollbar { width: 8px; }
@@ -45,9 +21,17 @@
         .delay-100 { animation-delay: 0.1s; }
         .delay-200 { animation-delay: 0.2s; }
         .delay-300 { animation-delay: 0.3s; }
+        /* スマホのメニュー（768px以上では出さない） */
+        #menu-button { width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; }
+        #mobile-menu { background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 12px 24px rgba(18, 36, 61, .12); padding: 8px 24px 20px; max-height: calc(100vh - 80px); overflow-y: auto; }
+        #mobile-menu[hidden] { display: none; }
+        #mobile-menu a { display: block; padding: 14px 4px; color: #1c3557; font-size: 15px; font-weight: 500; letter-spacing: .1em; border-bottom: 1px solid #e2e8f0; }
+        #mobile-menu a.contact { margin-top: 16px; text-align: center; background: #1c3557; color: #fff; border: 0; border-radius: 2px; }
+        @media (min-width: 768px) { #menu-button, #mobile-menu { display: none; } }
         table.corporate-table { border-collapse: collapse; }
         table.corporate-table th, table.corporate-table td { border: 1px solid #e2e8f0; }
     </style>
+    <link href="assets/tailwind.css" rel="stylesheet">
 </head>
 <body class="font-jp text-gray-800 antialiased bg-white">
 
@@ -67,8 +51,15 @@
         <a href="#firm" class="text-sm font-sans tracking-widest font-medium text-brand-navy hover:text-brand-gold transition-colors">アクセス</a>
         <a href="#contact" class="px-6 py-2.5 ml-4 border border-brand-navy text-brand-navy text-sm font-jp font-medium hover:bg-brand-navy hover:text-white transition-all duration-300 rounded-[2px] flex items-center gap-2">お問い合わせ <i class="ph ph-arrow-right"></i></a>
       </nav>
-      <button class="md:hidden text-2xl text-brand-navy"><i class="ph ph-list"></i></button>
+      <button id="menu-button" type="button" class="md:hidden text-2xl text-brand-navy" aria-label="メニュー" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list"></i></button>
     </div>
+    <nav id="mobile-menu" aria-label="メニュー" hidden>
+      <a href="#services">業務内容</a>
+      <a href="#about">事務所概要</a>
+      <a href="#career">経歴</a>
+      <a href="#firm">アクセス</a>
+      <a href="#contact" class="contact">お問い合わせ</a>
+    </nav>
   </header>
 
   <main>
@@ -313,5 +304,20 @@
     </div>
   </footer>
 
+  <script>
+    // スマホのメニュー：三本線で開閉。項目・メニューの外・Escキーで閉じる
+    (function () {
+      var button = document.getElementById('menu-button');
+      var menu = document.getElementById('mobile-menu');
+      function show(open) {
+        menu.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      }
+      button.addEventListener('click', function () { show(menu.hidden); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) show(false); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('header')) show(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
+    })();
+  </script>
 </body>
 </html>
